@@ -2254,3 +2254,218 @@ p {
     box-shadow: none;
   }
 }
+
+
+/* =========================
+   PREMIUM VILLA PRESENTATION
+========================= */
+
+.villa-showcase-grid {
+  width: min(var(--container), 100%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.villa-feature-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(185, 154, 112, 0.28);
+  border-radius: var(--radius-md);
+  background: var(--cream);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.16);
+}
+
+.villa-video-button {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: clamp(390px, 43vw, 540px);
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: var(--teal-900);
+  color: var(--white);
+  text-align: left;
+  cursor: pointer;
+}
+
+.villa-video-button video,
+.property-tour-media video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 700ms ease;
+}
+
+.villa-feature-card:hover .villa-video-button video,
+.property-tour-media:hover video {
+  transform: scale(1.035);
+}
+
+.villa-feature-card .video-card-overlay {
+  bottom: 2rem;
+  left: clamp(1.25rem, 2.5vw, 2rem);
+  right: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.villa-feature-card .video-card-overlay h3 {
+  max-width: 540px;
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+}
+
+.villa-feature-card .video-card-overlay p {
+  max-width: 440px;
+}
+
+.villa-feature-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1.2rem 1.5rem;
+  color: var(--ink);
+}
+
+.villa-feature-footer > span {
+  color: var(--muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.villa-feature-footer a {
+  color: var(--coral-dark);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 200ms ease;
+}
+
+.villa-feature-footer a:hover {
+  color: var(--teal-900);
+}
+
+.property-tour-row {
+  width: min(var(--container), 100%);
+  margin: clamp(2rem, 4vw, 3.5rem) auto 0;
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  overflow: hidden;
+  border: 1px solid rgba(185, 154, 112, 0.28);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.property-tour-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.property-tour-copy .eyebrow {
+  color: var(--coral);
+}
+
+.property-tour-copy h3 {
+  margin: 0 0 1rem;
+  color: var(--shell-soft);
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 3vw, 2.7rem);
+  font-weight: 400;
+  line-height: 1.08;
+}
+
+.property-tour-copy > p:not(.eyebrow) {
+  margin: 0;
+  color: rgba(251, 247, 241, 0.72);
+  font-size: 0.96rem;
+  line-height: 1.75;
+}
+
+.property-tour-copy > span {
+  margin-top: 1.5rem;
+  color: var(--coral);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.property-tour-media {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 300px;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: var(--teal-900);
+  color: var(--white);
+  text-align: left;
+  cursor: pointer;
+}
+
+.property-tour-media .video-card-overlay {
+  left: 1.5rem;
+  right: 1.5rem;
+  bottom: 1.5rem;
+}
+
+@media (max-width: 760px) {
+  .villa-showcase-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .villa-video-button {
+    height: 440px;
+  }
+
+  .villa-feature-footer {
+    padding: 1rem 1.1rem;
+  }
+
+  .property-tour-row {
+    grid-template-columns: 1fr;
+  }
+
+  .property-tour-copy {
+    padding: 1.75rem 1.25rem;
+  }
+
+  .property-tour-media {
+    min-height: 280px;
+  }
+}
+
+@media (max-width: 420px) {
+  .villa-video-button {
+    height: 390px;
+  }
+
+  .villa-feature-card .video-card-overlay h3 {
+    font-size: 1.8rem;
+  }
+
+  .villa-feature-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+}
+
+
+/* Individual villa video framing */
+.villa-video-amani video {
+  object-position: center 58%;
+}
+
+.villa-video-raha video {
+  object-position: center 50%;
+}

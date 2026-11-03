@@ -56,6 +56,7 @@ export default function Home() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [formNote, setFormNote] = useState("");
+  const [selectedVilla, setSelectedVilla] = useState("");
   const [activeImage, setActiveImage] = useState<null | {
     src: string;
     title: string;
@@ -282,26 +283,65 @@ export default function Home() {
           <div className="experience-heading">
             <div>
               <p className="eyebrow dark">The Destination@Bofa Experience</p>
-              <h2>Designed for barefoot days and beautifully hosted nights.</h2>
+              <h2>Discover your own private coastal retreat.</h2>
             </div>
-
             <p>
-              Explore the full beachfront property, then preview each villa
-              separately so guests can choose the layout and interior style that
-              best suits their stay.
+              Explore Villa Amani and Villa Raha individually, each offering
+              its own inviting atmosphere within our twin beachfront property.
             </p>
           </div>
 
-          <div className="experience-grid">
-            {experienceVideos.map((video) => (
-              <article
-                className={`experience-card video-card ${
-                  video.featured ? "large" : ""
-                }`}
-                key={video.src}
-              >
+          <div className="villa-showcase-grid">
+            {experienceVideos
+              .filter((video) => !video.featured)
+              .map((video) => (
+                <article className="villa-feature-card" key={video.src}>
+                  <button
+                    className={`villa-video-button video-card ${video.label === "Villa Amani" ? "villa-video-amani" : "villa-video-raha"}`}
+                    type="button"
+                    aria-label={video.ariaLabel}
+                    onClick={() =>
+                      setActiveVideo({
+                        src: video.src,
+                        title: video.title,
+                      })
+                    }
+                  >
+                    <video
+                      src={video.src}
+                      muted
+                      loop
+                      autoPlay
+                      playsInline
+                      preload="metadata"
+                    />
+                    <div className="video-card-overlay">
+                      <span>{video.label}</span>
+                      <h3>{video.title}</h3>
+                      <p>{video.description}</p>
+                      <strong>Explore Villa</strong>
+                    </div>
+                  </button>
+                  <div className="villa-feature-footer">
+                    <span>Discover the villa</span>
+                    <a href="#booking" onClick={() => setSelectedVilla(video.label)}>Enquire about this villa <span aria-hidden="true">↗</span></a>
+                  </div>
+                </article>
+              ))}
+          </div>
+
+          {experienceVideos
+            .filter((video) => video.featured)
+            .map((video) => (
+              <article className="property-tour-row" key={video.src}>
+                <div className="property-tour-copy">
+                  <p className="eyebrow">Explore the property</p>
+                  <h3>{video.title}</h3>
+                  <p>{video.description}</p>
+                  <span>Take the property tour</span>
+                </div>
                 <button
-                  className="video-open-card"
+                  className="property-tour-media video-card"
                   type="button"
                   aria-label={video.ariaLabel}
                   onClick={() =>
@@ -315,19 +355,18 @@ export default function Home() {
                     src={video.src}
                     muted
                     loop
+                    autoPlay
                     playsInline
                     preload="metadata"
                   />
                   <div className="video-card-overlay">
-                    <span>{video.label}</span>
-                    <h3>{video.title}</h3>
-                    <p>{video.description}</p>
+                    <span>Property Tour</span>
+                    <h3>See the full experience</h3>
                     <strong>Play Video</strong>
                   </div>
                 </button>
               </article>
             ))}
-          </div>
         </section>
 
         <section className="services terms-style-section" id="services">
@@ -619,12 +658,12 @@ export default function Home() {
 
             <label>
               Villa Selection
-              <select name="villa" required>
+              <select name="villa" value={selectedVilla} onChange={(event) => setSelectedVilla(event.target.value)} required>
                 <option value="">Select villa</option>
-                <option>Villa Amani</option>
-                <option>Villa Raha</option>
-                <option>Either villa</option>
-                <option>Both villas</option>
+                <option value="Villa Amani">Villa Amani</option>
+                <option value="Villa Raha">Villa Raha</option>
+                <option value="Either villa">Either villa</option>
+                <option value="Both villas">Both villas</option>
               </select>
             </label>
 
