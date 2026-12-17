@@ -93,13 +93,39 @@ export default function Home() {
     event.preventDefault();
 
     const data = new FormData(event.currentTarget);
-    const name = data.get("name") || "there";
+
+    const name = data.get("name")?.toString().trim() || "";
+    const email = data.get("email")?.toString().trim() || "";
+    const phone = data.get("phone")?.toString().trim() || "";
+    const arrival = data.get("arrival")?.toString() || "";
+    const departure = data.get("departure")?.toString() || "";
+    const villa = data.get("villa")?.toString() || "";
+    const adults = data.get("adults")?.toString() || "";
+    const children = data.get("children")?.toString() || "";
+    const message = data.get("message")?.toString().trim() || "No additional message";
+
+    const whatsappMessage = [
+      "NEW BOOKING ENQUIRY — THE DESTINATION@BOFA",
+      "",
+      `Name: ${name}`,
+      `Email: ${email}`,
+      `Phone: ${phone}`,
+      `Arrival: ${arrival}`,
+      `Departure: ${departure}`,
+      `Villa Selection: ${villa}`,
+      `Adults: ${adults}`,
+      `Children: ${children}`,
+      "",
+      `Additional Message: ${message}`,
+    ].join("\n");
+
+    const whatsappUrl = "https:" + "/" + "/wa.me/" + "254736786014" + "?text=" + encodeURIComponent(whatsappMessage);
+
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
 
     setFormNote(
-      `Thank you, ${name}. Your enquiry is ready to send once reservations are connected.`
+      "Your enquiry is ready in WhatsApp. Please tap Send to deliver it to our reservations team."
     );
-
-    event.currentTarget.reset();
   }
 
   return (
