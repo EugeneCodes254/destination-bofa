@@ -615,9 +615,6 @@ export default function Home() {
               <span>Reservations</span>
               <a href="tel:+254736786014">+254 736 786 014</a>
               <a href="tel:+254733786862">+254 733 786 862</a>
-              <a href="mailto:thedestinationbofa@gmail.com">
-                thedestinationbofa@gmail.com
-              </a>
               <a
                 href="https://www.instagram.com/thedestinationkilifi/"
                 target="_blank"
